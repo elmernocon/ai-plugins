@@ -1,0 +1,52 @@
+# Codex CLI status line - closest native equivalent to claude-statusline.mjs
+# Source: https://raw.githubusercontent.com/elmernocon/ai-plugins/main/extras/codex-statusline.toml
+#
+# Codex does not support a command-backed status line, so it cannot run
+# claude-statusline.mjs or accept session JSON on stdin. Its supported
+# customization is an ordered list of built-in footer items.
+#
+# Install (steps an agent can follow):
+#   1. Locate the Codex config file: $CODEX_HOME/config.toml, defaulting to
+#      ~/.codex/config.toml. Create it (and its directory) if missing.
+#   2. Merge the [tui] table below into it: set status_line and
+#      status_line_use_colors, leaving all other keys - inside [tui] or
+#      elsewhere - untouched.
+#   3. Start a new Codex session to see it live. The selection can also be
+#      edited interactively with /statusline.
+#
+# Example output (one line, Codex theme colors):
+#   gpt-9.9-galaxy max · ~/Developer/my-project · feature/login · Context 69% used · 5h 42% left · weekly 10% left · 4.20K used · 13.3K in · 7 out
+#
+# Keep the most important items first: Codex omits items that are unavailable
+# and may hide later items when the terminal is too narrow.
+
+[tui]
+status_line = [
+    "model-with-reasoning",
+    "current-dir",
+    "git-branch",
+    "context-used",
+    "five-hour-limit",
+    "weekly-limit",
+    "used-tokens",
+    "total-input-tokens",
+    "total-output-tokens",
+]
+status_line_use_colors = true
+
+# Native mappings from the Claude status line:
+#
+#   model + effort     -> model-with-reasoning
+#   working directory  -> current-dir
+#   branch name        -> git-branch
+#   context used %     -> context-used
+#   5-hour usage       -> five-hour-limit
+#   weekly usage       -> weekly-limit
+#   cumulative tokens  -> used-tokens, total-input-tokens, total-output-tokens
+#
+# Codex has no native item for the active CODEX_HOME or profile, dirty/
+# ahead/behind Git state, custom progress bars, reset countdowns, lines
+# added/removed, session cost, or duration. Its rate-limit items show
+# percentage remaining rather than percentage used. The footer is one line
+# and uses Codex theme colors; custom ANSI styling and separators are not
+# supported.

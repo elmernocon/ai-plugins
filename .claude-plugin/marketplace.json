@@ -1,0 +1,32 @@
+{
+  "name": "en",
+  "owner": {
+    "name": "Elmer Nocon",
+    "email": "elmernocon@gmail.com"
+  },
+  "metadata": {
+    "description": "Personal collection of AI plugins"
+  },
+  "plugins": [
+    {
+      "name": "context",
+      "source": "./plugins/context"
+    },
+    {
+      "name": "dev",
+      "source": "./plugins/dev"
+    },
+    {
+      "name": "prompt",
+      "source": "./plugins/prompt"
+    },
+    {
+      "name": "steer",
+      "source": "./plugins/steer"
+    },
+    {
+      "name": "think",
+      "source": "./plugins/think"
+    }
+  ]
+}

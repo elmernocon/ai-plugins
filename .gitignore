@@ -1,0 +1,5 @@
+# macOS
+.DS_Store
+
+# Draft/test Skills and Agents (Underscore Prefix Convention)
+_*.md
