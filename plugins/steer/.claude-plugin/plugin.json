@@ -1,4 +1,4 @@
 {
   "name": "steer",
-  "description": "Interpret inline #hashtag codes as after-the-fact steering directives"
+  "description": "Interpret inline >code tokens as after-the-fact steering directives"
 }
