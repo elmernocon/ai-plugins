@@ -9,7 +9,7 @@ Personal collection of AI plugins.
 | [context](plugins/context/README.md) | Skills for managing and working with context in AI sessions |
 | [dev](plugins/dev/README.md) | Skills for everyday developer workflows |
 | [prompt](plugins/prompt/README.md) | Skills for designing, evaluating, and optimizing AI prompts |
-| [steer](plugins/steer/README.md) | Reorient responses with inline `#hashtag` steering codes |
+| [steer](plugins/steer/README.md) | Reorient responses with inline `>code` steering tokens |
 | [think](plugins/think/README.md) | Skills for structured thinking and reasoning |
 
 ## Installation

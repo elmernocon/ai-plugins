@@ -1,0 +1,17 @@
+{
+  "description": "Deterministic detection of trailing/standalone >code steering tokens - injects a reminder so the steer skill fires without relying on the model noticing the tokens",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/detect_codes.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
