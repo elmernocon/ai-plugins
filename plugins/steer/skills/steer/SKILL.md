@@ -69,20 +69,50 @@ obvious; do not ask for clarification unless the tag is genuinely ambiguous.
 
 <protocol>
 
-Before answering, restate how each fired code was read in one short line:
-`Reading >brutal as: lead with the worst flaw, no hedging.` Then answer. This confirms the code
-landed and exposes the interpretation so the user can correct a misread.
+Restate a code's reading up front **only when the reading is not obvious**: the code is not in
+the registry and was inferred from its words, its meaning is ambiguous, or two codes conflict.
+One short line each - `Reading >dtms as: don't make me think, decide and state the call.` A
+registry code needs no preamble; the user who typed it already knows what it means, and the
+report below confirms it landed.
 
-When multiple codes appear, apply all of them. Restate each. If a modifier and an override
-conflict, the override wins for framing and the modifier still shapes tone. If two codes are
-genuinely contradictory, restate both and ask which takes precedence rather than guessing.
+When multiple codes appear, apply all of them. If a modifier and an override conflict, the
+override wins for framing and the modifier still shapes tone. If two codes are genuinely
+contradictory, restate both and ask which takes precedence rather than guessing.
 
 </protocol>
 
+<application_report>
+
+Close the answer with a short report of what each code actually changed - one line per code,
+after a `---` rule. The preamble above, when it fires, shows the code was *understood*; this
+shows it was *executed*. A code can be read correctly and then quietly softened over the next
+several paragraphs, and only this report catches that.
+
+Format: `>code - what changed, named so the user can check it against the answer.`
+
+- Cite something visible in the answer: `>brutal - led with the schema coupling, cut the "solid
+  foundation" opener.` Never a counterfactual (`would have hedged more`) - the unwritten draft
+  is not evidence, and demanding one manufactures an effect that never happened.
+- Brevity codes (`>tldr`, `>terse`, `>nofluff`) report what was **removed**: `>tldr - dropped
+  the migration walkthrough and the alternatives.` Cut content is invisible by definition, which
+  makes this the one report the user cannot derive by reading.
+- **Nothing changed** is a valid line and is preferred over inventing an effect:
+  `>brutal - no change, the draft already opened with the flaw.`
+- Skip the report when the answer is short enough (roughly six lines or fewer) that the effect
+  is visible at a glance, or when an override makes the whole response the effect - `>quizme`
+  answered with questions needs no note saying so.
+- When codes interact and do not decompose (`>brutal >tldr`), write one combined line rather
+  than splitting into a fake per-code attribution.
+
+Skip by proportion, never by which code fired. `>tldr` on a long answer is this report's best
+case, not an exemption from it.
+
+</application_report>
+
 <reasoning_rules>
 
-- Keep the restated reading to one line per code. The value is the answer, not ceremony about the
-  codes.
+- Meta about the codes - preamble plus report - stays under roughly two lines per code total.
+  The value is the answer, not ceremony about the codes.
 - A code reorients the *current* answer; it is not a permanent mode. Do not carry it into later
   turns unless the user repeats it.
 - Do not soften a code's intent to be polite. `>brutal` means brutal; honoring it is the point.
@@ -95,5 +125,7 @@ genuinely contradictory, restate both and ask which takes precedence rather than
 1. Detect trailing or standalone `>code` tokens in the message (the plugin's UserPromptSubmit
    hook also flags them deterministically).
 2. Normalize each, then resolve against the registry or fall back to inference.
-3. Restate the reading of each fired code in one line.
+3. Restate the reading in one line only for inferred, ambiguous, or conflicting codes.
 4. Answer the underlying request, modified per the codes (or replaced, for overrides).
+5. Close with the application report, unless the answer is short or the effect is the whole
+   response.

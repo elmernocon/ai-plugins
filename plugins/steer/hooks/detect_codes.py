@@ -25,12 +25,13 @@ def main() -> None:
         return
     codes = re.findall(r">[A-Za-z][\w-]*", match.group(1))
     print(
-        "Steering code(s) detected: {codes}. Apply the steer skill (steer:steer): "
-        "restate each code's reading in one line, then answer the underlying request "
-        "modified per the codes. If the skill body is not in context, invoke it first; "
-        "if unavailable, infer each code's directive from its words.".format(
-            codes=" ".join(codes)
-        )
+        "Steering code(s) detected: {codes}. Apply the steer skill (steer:steer): answer the "
+        "underlying request modified per the codes, then close with a one-line-per-code report "
+        "of what each code actually changed, citing something visible in the answer. Restate a "
+        "code up front only if it is inferred, ambiguous, or conflicting. Skip the report when "
+        "the answer is short or an override is the whole response. If the skill body is not in "
+        "context, invoke it first; if unavailable, infer each code's directive from its "
+        "words.".format(codes=" ".join(codes))
     )
 
 
