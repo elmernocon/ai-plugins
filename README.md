@@ -8,6 +8,7 @@ Personal collection of AI plugins.
 |--------|-------------|
 | [context](plugins/context/README.md) | Skills for managing and working with context in AI sessions |
 | [dev](plugins/dev/README.md) | Skills for everyday developer workflows |
+| [learn](plugins/learn/README.md) | Skills for durable understanding through navigable curricula and guided hands-on building |
 | [prompt](plugins/prompt/README.md) | Skills for designing, evaluating, and optimizing AI prompts |
 | [steer](plugins/steer/README.md) | Reorient responses with inline `>code` steering tokens |
 | [think](plugins/think/README.md) | Skills for structured thinking and reasoning |
@@ -27,6 +28,7 @@ Then install individual plugins:
 ```sh
 claude plugin install context@en
 claude plugin install dev@en
+claude plugin install learn@en
 claude plugin install prompt@en
 claude plugin install steer@en
 claude plugin install think@en

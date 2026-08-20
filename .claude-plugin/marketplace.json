@@ -17,6 +17,10 @@
       "source": "./plugins/dev"
     },
     {
+      "name": "learn",
+      "source": "./plugins/learn"
+    },
+    {
       "name": "prompt",
       "source": "./plugins/prompt"
     },
